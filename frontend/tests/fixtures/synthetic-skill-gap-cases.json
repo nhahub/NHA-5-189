@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Full coverage across aliases and repeated mentions",
+    "resume": "Portfolio project\nBuilt a dashboard using JS, SQL, and Git. Used JavaScript again to update the dashboard.",
+    "job": "Use JavaScript, SQL, and Git. The first assignment uses SQL.",
+    "expected": {
+      "matched_skills": ["git", "javascript", "sql"],
+      "job_skills_not_found": [],
+      "job_skill_coverage": 1
+    }
+  },
+  {
+    "name": "Partial coverage with punctuation-heavy skills",
+    "resume": "Maintained a C++ utility and wrote Python scripts.",
+    "job": "Use C++, C#, and Python.",
+    "expected": {
+      "matched_skills": ["c++", "python"],
+      "job_skills_not_found": ["c#"],
+      "job_skill_coverage": 0.6666666666666666
+    }
+  },
+  {
+    "name": "No overlap between recognized skills",
+    "resume": "Used Excel and Tableau to summarize monthly figures.",
+    "job": "Use Python and Git.",
+    "expected": {
+      "matched_skills": [],
+      "job_skills_not_found": ["git", "python"],
+      "job_skill_coverage": 0
+    }
+  },
+  {
+    "name": "No recognized job skills",
+    "resume": "Wrote Python scripts and maintained SQL queries.",
+    "job": "This position starts in September. The office is near the station.",
+    "expected": {
+      "matched_skills": [],
+      "job_skills_not_found": [],
+      "job_skill_coverage": null
+    }
+  },
+  {
+    "name": "Embedded skill names do not count as mentions",
+    "resume": "Worked on internal tools named Pythonic, SQLish, and GitBook.",
+    "job": "Use Python, SQL, and Git.",
+    "expected": {
+      "matched_skills": [],
+      "job_skills_not_found": ["git", "python", "sql"],
+      "job_skill_coverage": 0
+    }
+  }
+]

@@ -29,3 +29,16 @@ test('frozen inference handles synthetic content and unavailable evidence', () =
   assert.equal(engine.analyze('Python', 'zzzzqqqq').job_skill_coverage, null);
   assert.throws(() => engine.analyze(' ', 'Python'), /nonempty/);
 });
+
+test('synthetic resume and job fixtures report the expected skill gaps', async t => {
+  const assets = JSON.parse(readFileSync(new URL('../public/models/milestone3/v1/assets.json', import.meta.url)));
+  const cases = JSON.parse(readFileSync(new URL('./fixtures/synthetic-skill-gap-cases.json', import.meta.url)));
+  const engine = createInference(assets);
+
+  for (const {name, resume, job, expected} of cases) {
+    await t.test(name, () => {
+      const {matched_skills, job_skills_not_found, job_skill_coverage} = engine.analyze(resume, job);
+      assert.deepEqual({matched_skills, job_skills_not_found, job_skill_coverage}, expected);
+    });
+  }
+});
